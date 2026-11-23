@@ -4,11 +4,12 @@
 # Pass -g to install globally instead:  ... | bash -s -- -g
 set -euo pipefail
 
-AGENT="${SKILLS_AGENT:-claude-code}"
+AGENT="${SKILLS_AGENT:-codex}"
 EXTRA=("$@")
 
 # source repo -> space-separated skill names
 SKILLS=(
+  "rshdhere/raashed-skills|project-agent-setup oss-contribution"
   "mattpocock/skills|code-review diagnosing-bugs grill-with-docs grilling implement pr retro setup-matt-pocock-skills tdd to-spec to-tickets"
   "anthropics/skills|frontend-design"
   "vercel-labs/agent-skills|vercel-react-best-practices web-design-guidelines"

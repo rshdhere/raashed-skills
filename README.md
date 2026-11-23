@@ -1,33 +1,51 @@
 # raashed-skills
 
-The agent skills I use in my day-to-day workflow with Claude Code, bundled behind one command.
+My Codex skills for setting up a checkout, finding open-source work, and taking a change through review. Install the bundle in one project or across your projects.
 
 ## Install
 
 Everything, into the current project:
 
 ```bash
-curl -fsSL skills.raashed.com | bash
+curl -fsSL https://skills.raashed.com | bash
 ```
 
 Globally (user-level) instead:
 
 ```bash
-curl -fsSL skills.raashed.com | bash -s -- -g
+curl -fsSL https://skills.raashed.com | bash -s -- -g
 ```
 
 Or install just the `raashed-skills` meta skill, then ask your agent to run `/raashed-skills`. It pulls in the rest:
 
 ```bash
-bunx skills add rshdhere/raashed-skills -y
+bunx skills add rshdhere/raashed-skills --skill raashed-skills --agent codex -y
 ```
 
-Targets Claude Code by default. Set `SKILLS_AGENT` to install for another agent, e.g. `SKILLS_AGENT=cursor`.
+The installer uses Bun (`bunx`) and defaults to Codex. To target another supported agent, pass the setting to the installer shell, for example `curl -fsSL https://skills.raashed.com | SKILLS_AGENT=cursor bash`.
+
+## Try it in a checkout
+
+To install only the project setup and contribution skills:
+
+```sh
+bunx skills add rshdhere/raashed-skills --skill project-agent-setup --skill oss-contribution --agent codex -y
+```
+
+| Ask Codex | What you get |
+| --- | --- |
+| “Set up this checkout for Codex and keep my agent notes local.” | A project map and guidance based on the files, tools, and conventions already in the checkout. |
+| “Find up to three issues in this upstream repo where I can make a difference.” | A shortlist with the user impact, ownership and competing PR evidence, and a first test for each candidate. |
+| “Prepare a local PR draft for this selected issue and branch.” | A comparison of the target and proposed revisions plus a draft using the project's template when available. |
+
+Installation makes the skills available on demand. The contribution helpers use Python 3, Git and, for live issue searches, an authenticated GitHub CLI.
 
 ## The workflow
 
 | Stage | Skill | What it does | Source |
 | --- | --- | --- | --- |
+| Setup | `project-agent-setup` | Create repo-specific Codex context, rules, workflows and reviewer guidance | [Project setup](skills/project-agent-setup/SKILL.md) |
+| Contribute | `oss-contribution` | Find available issues, verify impact, and prepare a reviewable PR | [Contribution workflow](skills/oss-contribution/SKILL.md) |
 | Setup | `setup-matt-pocock-skills` | One-time repo setup: issue tracker, triage labels, domain doc layout | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Think | `grilling` | Grills me relentlessly on a plan, decision, or idea | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Think | `grill-with-docs` | Same interview, but writes ADRs and a glossary as it goes | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -46,6 +64,10 @@ Targets Claude Code by default. Set `SKILLS_AGENT` to install for another agent,
 | Ship | `pr` | Writes the PR body | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | Ship | `commit-message` | Conventional Commits with context and attribution rules | [rshdhere/commit-message-skill](https://github.com/rshdhere/commit-message-skill) |
 | Reflect | `retro` | Runs a retrospective on a coding session | [mattpocock/skills](https://github.com/mattpocock/skills) |
+
+## Verify the bundled helpers
+
+Run the offline regression checks from the repository root with `python3 -B -m unittest discover -s tests`.
 
 ## Updating the list
 
