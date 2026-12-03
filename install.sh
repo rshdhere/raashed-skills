@@ -9,7 +9,7 @@ EXTRA=("$@")
 
 # source repo -> space-separated skill names
 SKILLS=(
-  "rshdhere/raashed-skills|project-agent-setup oss-contribution"
+  "rshdhere/raashed-skills|project-agent-setup oss-contribution system-design architecture-review threat-modeling debugging performance-analysis database-migration incident-response release-engineering"
   "mattpocock/skills|code-review diagnosing-bugs grill-with-docs grilling implement pr retro setup-matt-pocock-skills tdd to-spec to-tickets"
   "anthropics/skills|frontend-design"
   "vercel-labs/agent-skills|vercel-react-best-practices web-design-guidelines"

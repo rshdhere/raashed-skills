@@ -65,6 +65,8 @@ Installation makes the skills available on demand. The contribution helpers use 
 | Ship | `commit-message` | Conventional Commits with context and attribution rules | [rshdhere/commit-message-skill](https://github.com/rshdhere/commit-message-skill) |
 | Reflect | `retro` | Runs a retrospective on a coding session | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
+The full installer also includes system-design, architecture-review, threat-modeling, debugging, performance-analysis, database-migration, incident-response, release-engineering. The existing code-review skill is included from mattpocock/skills.
+
 ## Verify the bundled helpers
 
 Run the offline regression checks from the repository root with `python3 -B -m unittest discover -s tests`.

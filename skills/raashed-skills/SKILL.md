@@ -23,7 +23,7 @@ Installs the bundle for Codex by default. Installation makes the skills availabl
 
 | Skill | Source |
 | --- | --- |
-| project-agent-setup, oss-contribution | rshdhere/raashed-skills |
+| project-agent-setup, oss-contribution, system-design, architecture-review, threat-modeling, debugging, performance-analysis, database-migration, incident-response, release-engineering | rshdhere/raashed-skills |
 | code-review, diagnosing-bugs, grill-with-docs, grilling, implement, pr, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets | mattpocock/skills |
 | frontend-design | anthropics/skills |
 | vercel-react-best-practices, web-design-guidelines | vercel-labs/agent-skills |
